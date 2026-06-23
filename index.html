@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TimeTravel Agency — Voyages temporels de luxe</title>
+<meta name="description" content="Agence de voyage temporel de luxe. Trois destinations d'exception : Paris 1889, Crétacé -65M, Florence 1504." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0B0F; --panel:#15151B; --panel2:#1B1B22;
+  --gold:#C9A24B; --gold-l:#E7CE8F; --cream:#F5F2EA; --grey:#B8B4AC; --line:#2E2A24;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--cream);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.gold{color:var(--gold-l)}
+.section{padding:96px 0}
+.eyebrow{color:var(--gold);letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;font-weight:600;margin-bottom:14px}
+.section h2{font-size:2.6rem;font-weight:700;line-height:1.1;margin-bottom:14px}
+.section .lead{color:var(--grey);max-width:640px;font-weight:300;font-size:1.05rem}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:40px;font-weight:600;font-size:.92rem;cursor:pointer;border:1px solid transparent;transition:.3s;font-family:'Inter',sans-serif}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#1a1206}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,162,75,.35)}
+.btn-ghost{border-color:var(--gold);color:var(--gold-l);background:transparent}
+.btn-ghost:hover{background:rgba(201,162,75,.12)}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.4s;padding:20px 0}
+header.scrolled{background:rgba(11,11,15,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 0}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;letter-spacing:.02em}
+.logo span{color:var(--gold-l)}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:.9rem;color:var(--grey);transition:.2s;font-weight:500}
+.nav-links a:hover{color:var(--gold-l)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+.burger span{width:26px;height:2px;background:var(--cream);transition:.3s}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:url('assets/paris-1.png');background-size:cover;background-position:center;transform:scale(1.05);animation:slowzoom 20s ease-in-out infinite alternate}
+@keyframes slowzoom{to{transform:scale(1.15)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,15,.94) 0%,rgba(11,11,15,.7) 45%,rgba(11,11,15,.35) 100%)}
+.hero-content{position:relative;z-index:2;max-width:720px}
+.hero h1{font-size:4.6rem;font-weight:700;line-height:1.02;margin-bottom:22px}
+.hero .sub{font-size:1.2rem;color:var(--cream);font-weight:300;margin-bottom:34px;max-width:560px}
+.hero .cta{display:flex;gap:16px;flex-wrap:wrap}
+.scroll-ind{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:2;color:var(--gold);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+/* about */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:46px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px 24px;text-align:center}
+.stat .num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--gold-l);font-weight:700}
+.stat .lbl{color:var(--grey);font-size:.92rem;margin-top:6px}
+
+/* destinations */
+.dest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:50px}
+.card{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--panel);cursor:pointer;transition:.4s}
+.card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.card .imgwrap{height:280px;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.card:hover img{transform:scale(1.08)}
+.card .body{padding:22px}
+.card .era{color:var(--gold);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.card h3{font-size:1.7rem;font-weight:700;margin:6px 0 8px}
+.card p{color:var(--grey);font-size:.92rem;min-height:60px}
+.card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.card .price{color:var(--gold-l);font-weight:600;font-family:'Cormorant Garamond',serif;font-size:1.3rem}
+.card .explore{color:var(--gold);font-size:.85rem;font-weight:600}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.78);backdrop-filter:blur(6px)}
+.modal.open{display:flex}
+.modal-box{background:var(--panel);border:1px solid var(--gold);border-radius:20px;max-width:760px;width:100%;max-height:90vh;overflow-y:auto}
+.modal-box .mimg{height:300px;background-size:cover;background-position:center;border-radius:20px 20px 0 0}
+.modal-body{padding:34px}
+.modal-body h3{font-size:2.2rem;font-weight:700;color:var(--gold-l)}
+.modal-body .tag{color:var(--gold);font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1.2rem;margin:6px 0 18px}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.modal-grid .it{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.modal-grid .it .k{color:var(--gold);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em}
+.modal-grid .it .v{font-size:1rem;margin-top:3px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.gallery img{height:80px;width:100%;object-fit:cover;border-radius:8px}
+.modal-close{position:absolute;top:18px;right:22px;font-size:2rem;color:var(--cream);cursor:pointer;background:rgba(0,0,0,.4);border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:none}
+
+/* quiz */
+.quiz-wrap{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:40px;max-width:760px;margin:46px auto 0}
+.progress{height:6px;background:var(--panel2);border-radius:6px;overflow:hidden;margin-bottom:28px}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-l));width:25%;transition:.4s}
+.quiz-q{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;margin-bottom:24px}
+.quiz-opts{display:flex;flex-direction:column;gap:12px}
+.quiz-opt{padding:16px 20px;border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:.25s;background:var(--panel2)}
+.quiz-opt:hover{border-color:var(--gold);background:rgba(201,162,75,.1);transform:translateX(4px)}
+.quiz-result{text-align:center}
+.quiz-result h3{font-size:2.4rem;color:var(--gold-l);font-weight:700;margin:10px 0}
+.quiz-result .rimg{height:200px;border-radius:14px;background-size:cover;background-position:center;margin:18px 0}
+
+/* form */
+.form-wrap{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:40px;max-width:680px;margin:46px auto 0}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:.82rem;color:var(--gold);margin-bottom:7px;letter-spacing:.04em}
+.field input,.field select,.field textarea{width:100%;padding:13px 15px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--cream);font-family:'Inter',sans-serif;font-size:.95rem}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+.form-msg{display:none;text-align:center;padding:18px;background:rgba(201,162,75,.12);border:1px solid var(--gold);border-radius:12px;color:var(--gold-l);margin-top:10px}
+
+/* faq */
+.faq{max-width:780px;margin:42px auto 0}
+.faq-item{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden;background:var(--panel)}
+.faq-q{padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:500}
+.faq-q .plus{color:var(--gold);font-size:1.4rem;transition:.3s}
+.faq-a{max-height:0;overflow:hidden;transition:.35s;color:var(--grey);padding:0 24px}
+.faq-item.open .faq-a{max-height:240px;padding:0 24px 22px}
+.faq-item.open .plus{transform:rotate(45deg)}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:54px 0 30px;background:var(--panel)}
+.footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;margin-bottom:34px}
+.footer-top .logo{margin-bottom:10px}
+.footer-top p{color:var(--grey);max-width:320px;font-size:.92rem}
+.footer-links{display:flex;gap:40px;flex-wrap:wrap}
+.footer-links h4{color:var(--gold);font-family:'Inter';font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px}
+.footer-links a{display:block;color:var(--grey);font-size:.9rem;margin-bottom:8px}
+.footer-links a:hover{color:var(--gold-l)}
+.copy{border-top:1px solid var(--line);padding-top:22px;color:var(--grey);font-size:.82rem;text-align:center}
+
+/* chatbot */
+.chat-fab{position:fixed;bottom:26px;right:26px;z-index:80;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-l));display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 28px rgba(201,162,75,.45);border:none;font-size:1.6rem;transition:.3s}
+.chat-fab:hover{transform:scale(1.08)}
+.chat-win{position:fixed;bottom:100px;right:26px;z-index:81;width:370px;max-width:calc(100vw - 36px);height:520px;max-height:72vh;background:var(--panel);border:1px solid var(--gold);border-radius:18px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.chat-win.open{display:flex;animation:slidein .3s ease}
+@keyframes slidein{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.chat-head{background:linear-gradient(135deg,#1a1206,#241a08);padding:18px 20px;border-bottom:1px solid var(--gold)}
+.chat-head .t{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--gold-l);font-weight:700}
+.chat-head .s{color:var(--grey);font-size:.78rem}
+.chat-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:82%;padding:11px 15px;border-radius:14px;font-size:.9rem;line-height:1.45}
+.msg.bot{background:var(--panel2);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.user{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#1a1206;align-self:flex-end;border-bottom-right-radius:4px}
+.suggestions{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}
+.sugg{font-size:.78rem;padding:7px 12px;border:1px solid var(--gold);color:var(--gold-l);border-radius:20px;cursor:pointer;transition:.2s}
+.sugg:hover{background:rgba(201,162,75,.15)}
+.chat-input{display:flex;gap:8px;padding:14px;border-top:1px solid var(--line)}
+.chat-input input{flex:1;padding:11px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:24px;color:var(--cream);font-family:'Inter';font-size:.9rem}
+.chat-input input:focus{outline:none;border-color:var(--gold)}
+.chat-input button{background:linear-gradient(135deg,var(--gold),var(--gold-l));border:none;width:42px;height:42px;border-radius:50%;cursor:pointer;color:#1a1206;font-size:1.1rem}
+
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(30px);transition:.8s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .nav-links{position:fixed;top:0;right:-100%;height:100vh;width:75%;background:var(--panel);flex-direction:column;justify-content:center;gap:26px;transition:.4s;border-left:1px solid var(--line)}
+  .nav-links.open{right:0}
+  .burger{display:flex;z-index:60}
+  .hero h1{font-size:3rem}
+  .section h2{font-size:2rem}
+  .stats,.dest-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .modal-grid{grid-template-columns:1fr}
+  .section{padding:70px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="container nav">
+    <a href="#" class="logo">⏳ Time<span>Travel</span> Agency</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#destinations">Destinations</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#reservation">Réserver</a>
+      <a href="#faq">FAQ</a>
+      <a href="#reservation" class="btn btn-gold" style="padding:10px 20px">Réserver un voyage</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <div class="eyebrow reveal">Voyages temporels d'exception</div>
+    <h1 class="reveal">Voyagez à travers<br>le <span class="gold">temps</span>.</h1>
+    <p class="sub reveal">L'unique agence de voyage temporel de luxe. Trois époques. Une expérience inoubliable, en toute sécurité.</p>
+    <div class="cta reveal">
+      <a href="#destinations" class="btn btn-gold">Découvrir les destinations</a>
+      <a href="#" class="btn btn-ghost" onclick="openChat();return false;">Parler à notre conseiller IA</a>
+    </div>
+  </div>
+  <div class="scroll-ind">↓ Défiler</div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="eyebrow reveal">L'agence</div>
+    <h2 class="reveal">Le voyage dans le temps,<br>élevé au rang d'art.</h2>
+    <p class="lead reveal">TimeTravel Agency orchestre des séjours dans le passé en toute sécurité grâce à une technologie temporelle de pointe. Chaque voyage est encadré par des guides-historiens, pensé pour le confort absolu et l'immersion totale.</p>
+    <div class="stats">
+      <div class="stat reveal"><div class="num">3</div><div class="lbl">époques d'exception</div></div>
+      <div class="stat reveal"><div class="num">100%</div><div class="lbl">voyages sécurisés</div></div>
+      <div class="stat reveal"><div class="num">∞</div><div class="lbl">souvenirs inoubliables</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="section" id="destinations" style="background:var(--panel)">
+  <div class="container">
+    <div class="eyebrow reveal">Nos destinations</div>
+    <h2 class="reveal">Trois époques. Trois légendes.</h2>
+    <p class="lead reveal">Choisissez votre époque — ou laissez notre conseiller IA vous guider.</p>
+    <div class="dest-grid" id="destGrid"></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="section" id="quiz">
+  <div class="container">
+    <div class="eyebrow reveal" style="text-align:center">Personnalisation</div>
+    <h2 class="reveal" style="text-align:center">Trouvez votre époque idéale</h2>
+    <p class="lead reveal" style="margin:0 auto;text-align:center">4 questions pour révéler la destination faite pour vous.</p>
+    <div class="quiz-wrap reveal" id="quizWrap"></div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="section" id="reservation" style="background:var(--panel)">
+  <div class="container">
+    <div class="eyebrow reveal" style="text-align:center">Réservation</div>
+    <h2 class="reveal" style="text-align:center">Réservez votre voyage temporel</h2>
+    <div class="form-wrap reveal">
+      <form id="bookForm">
+        <div class="form-row">
+          <div class="field"><label>Nom complet *</label><input type="text" required></div>
+          <div class="field"><label>Email *</label><input type="email" required></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Destination *</label>
+            <select required>
+              <option value="">Choisissez une époque…</option>
+              <option>Paris 1889 — Belle Époque (12 500 €)</option>
+              <option>Crétacé -65M — Dinosaures (24 900 €)</option>
+              <option>Florence 1504 — Renaissance (15 900 €)</option>
+            </select>
+          </div>
+          <div class="field"><label>Date de départ *</label><input type="date" required></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Nombre de voyageurs</label><input type="number" min="1" value="1"></div>
+          <div class="field"><label>&nbsp;</label><button type="submit" class="btn btn-gold" style="width:100%;justify-content:center">Envoyer ma demande</button></div>
+        </div>
+        <div class="field"><label>Message (optionnel)</label><textarea rows="3"></textarea></div>
+      </form>
+      <div class="form-msg" id="formMsg">✨ Votre demande de voyage temporel a bien été reçue. Notre conseiller vous contactera depuis l'époque de votre choix.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="eyebrow reveal" style="text-align:center">Questions fréquentes</div>
+    <h2 class="reveal" style="text-align:center">Tout savoir avant de partir</h2>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="logo">⏳ Time<span>Travel</span> Agency</div>
+        <p>L'unique agence de voyage temporel de luxe. Univers, destinations et tarifs fictifs — projet pédagogique.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Naviguer</h4>
+          <a href="#destinations">Destinations</a>
+          <a href="#quiz">Quiz</a>
+          <a href="#reservation">Réserver</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div>
+          <h4>Époques</h4>
+          <a href="#destinations">Paris 1889</a>
+          <a href="#destinations">Crétacé -65M</a>
+          <a href="#destinations">Florence 1504</a>
+        </div>
+        <div>
+          <h4>Suivez-nous</h4>
+          <a href="#">Instagram</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">YouTube</a>
+        </div>
+      </div>
+    </div>
+    <div class="copy">© 2026 TimeTravel Agency — Projet pédagogique M1/M2 Digital &amp; IA. Univers fictif.</div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="mimg" id="modalImg"></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- CHATBOT -->
+<button class="chat-fab" id="chatFab" onclick="toggleChat()">💬</button>
+<div class="chat-win" id="chatWin">
+  <div class="chat-head">
+    <div class="t">Chronos</div>
+    <div class="s">Votre conseiller temporel · en ligne</div>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="suggestions" id="suggestions"></div>
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Posez-moi vos questions sur les voyages temporels…" onkeydown="if(event.key==='Enter')sendChat()">
+    <button onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<script>
+/* ============ DATA ============ */
+const DEST = [
+  {id:'paris', era:'Paris · 1889', name:'Belle Époque', img:'assets/paris-1.png',
+   teaser:"L'élégance de la Belle Époque sous une Tour Eiffel flambant neuve.",
+   tagline:"L'élégance de la Belle Époque sous une Tour Eiffel flambant neuve.",
+   desc:"Assistez à l'Exposition Universelle de 1889 et à l'inauguration de la Tour Eiffel. Cafés, fiacres, lumières électriques et effervescence artistique d'une époque dorée.",
+   price:'12 500 €', duration:'5 jours / 4 nuits', comfort:'★★★★★', risk:'Faible',
+   highlights:'Tour Eiffel neuve, Exposition Universelle, cabarets',
+   gallery:['assets/paris-2.png','assets/paris-3.png','assets/paris-4.png']},
+  {id:'cretace', era:'Crétacé · -65M', name:'Ère des dinosaures', img:'assets/cretace-1.png',
+   teaser:"Face à face avec les géants, 65 millions d'années avant vous.",
+   tagline:"Face à face avec les géants, 65 millions d'années avant vous.",
+   desc:"Une expédition encadrée au cœur d'une nature préhistorique luxuriante : observation de dinosaures dans leur habitat, forêts primitives, faune et flore disparues.",
+   price:'24 900 €', duration:'3 jours / 2 nuits', comfort:'★★★', risk:'Élevé (encadré)',
+   highlights:'Observation du T-Rex (sécurisée), jungle préhistorique, safari temporel',
+   gallery:['assets/cretace-2.png','assets/cretace-3.png','assets/cretace-4.png']},
+  {id:'florence', era:'Florence · 1504', name:'Renaissance', img:'assets/florence-1.png',
+   teaser:"Au cœur de la Renaissance, parmi les génies de l'art.",
+   tagline:"Au cœur de la Renaissance, parmi les génies de l'art.",
+   desc:"Florence au sommet de son éclat artistique : croisez Michel-Ange achevant son David, explorez les ateliers d'artistes et l'effervescence intellectuelle des Médicis.",
+   price:'15 900 €', duration:'4 jours / 3 nuits', comfort:'★★★★', risk:'Faible',
+   highlights:'Le David de Michel-Ange, ateliers Renaissance, Duomo, art & architecture',
+   gallery:['assets/florence-2.png','assets/florence-3.png','assets/florence-4.png']}
+];
+
+/* ============ RENDER DESTINATIONS ============ */
+const grid = document.getElementById('destGrid');
+DEST.forEach((d,i)=>{
+  const c = document.createElement('div');
+  c.className='card reveal';
+  c.onclick=()=>openModal(d.id);
+  c.innerHTML=`
+    <div class="imgwrap"><img src="${d.img}" loading="lazy" alt="${d.name}"></div>
+    <div class="body">
+      <div class="era">${d.era}</div>
+      <h3>${d.name}</h3>
+      <p>${d.teaser}</p>
+      <div class="meta"><span class="price">${d.price}</span><span class="explore">Explorer →</span></div>
+    </div>`;
+  grid.appendChild(c);
+});
+
+/* ============ MODAL ============ */
+function openModal(id){
+  const d = DEST.find(x=>x.id===id);
+  document.getElementById('modalImg').style.backgroundImage=`url('${d.img}')`;
+  document.getElementById('modalBody').innerHTML=`
+    <div class="era" style="color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;font-weight:600">${d.era}</div>
+    <h3>${d.name}</h3>
+    <div class="tag">${d.tagline}</div>
+    <p style="color:var(--grey)">${d.desc}</p>
+    <div class="modal-grid">
+      <div class="it"><div class="k">Durée</div><div class="v">${d.duration}</div></div>
+      <div class="it"><div class="k">Prix / personne</div><div class="v gold">${d.price}</div></div>
+      <div class="it"><div class="k">Confort</div><div class="v">${d.comfort}</div></div>
+      <div class="it"><div class="k">Niveau de risque</div><div class="v">${d.risk}</div></div>
+    </div>
+    <div class="it" style="background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px"><div class="k" style="color:var(--gold);font-size:.72rem;text-transform:uppercase">Points forts</div><div class="v" style="margin-top:4px">${d.highlights}</div></div>
+    <div class="gallery">${d.gallery.map(g=>`<img src="${g}" loading="lazy" alt="">`).join('')}</div>
+    <a href="#reservation" class="btn btn-gold" style="margin-top:22px" onclick="closeModal()">Réserver cette époque</a>`;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+
+/* ============ QUIZ ============ */
+const QUIZ = [
+  {q:"Quel type d'expérience recherchez-vous ?", a:[["Culturelle et artistique","florence"],["Aventure et nature","cretace"],["Élégance et raffinement","paris"]]},
+  {q:"Votre période préférée ?", a:[["Histoire moderne (XIXe-XXe)","paris"],["Temps anciens et origines","cretace"],["Renaissance et classicisme","florence"]]},
+  {q:"Vous préférez :", a:[["L'effervescence urbaine","paris"],["La nature sauvage","cretace"],["L'art et l'architecture","florence"]]},
+  {q:"Votre activité idéale :", a:[["Visiter des monuments","paris"],["Observer la faune","cretace"],["Explorer des musées","florence"]]}
+];
+let qStep=0, qScore={paris:0,cretace:0,florence:0};
+function renderQuiz(){
+  const w=document.getElementById('quizWrap');
+  if(qStep>=QUIZ.length){return showQuizResult();}
+  const cur=QUIZ[qStep];
+  w.innerHTML=`
+    <div class="progress"><div class="progress-bar" style="width:${(qStep)/QUIZ.length*100}%"></div></div>
+    <div style="color:var(--gold);font-size:.8rem;margin-bottom:8px">Question ${qStep+1} / ${QUIZ.length}</div>
+    <div class="quiz-q">${cur.q}</div>
+    <div class="quiz-opts">${cur.a.map((o,i)=>`<div class="quiz-opt" onclick="answer('${o[1]}')">${o[0]}</div>`).join('')}</div>`;
+}
+function answer(dest){qScore[dest]++;qStep++;renderQuiz();}
+function showQuizResult(){
+  const win=Object.keys(qScore).reduce((a,b)=>qScore[a]>=qScore[b]?a:b);
+  const d=DEST.find(x=>x.id===win);
+  const expl={
+    paris:"Votre goût pour l'élégance et l'effervescence urbaine vous destine au faste de la Belle Époque.",
+    cretace:"Votre soif d'aventure et de nature brute appelle l'expédition la plus sauvage de notre catalogue.",
+    florence:"Votre passion pour l'art et la beauté trouve son écrin dans la Florence des génies."
+  }[win];
+  document.getElementById('quizWrap').innerHTML=`
+    <div class="quiz-result">
+      <div style="color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.78rem">Votre destination idéale</div>
+      <h3>${d.era.split('·')[0].trim()} — ${d.name}</h3>
+      <div class="rimg" style="background-image:url('${d.img}')"></div>
+      <p style="color:var(--grey);max-width:520px;margin:0 auto 6px">${expl}</p>
+      <p class="gold" style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;margin:10px 0">${d.price} · ${d.duration}</p>
+      <a href="#reservation" class="btn btn-gold" style="margin-top:8px">Réserver cette époque</a>
+      <div style="margin-top:14px"><a href="#" class="gold" style="font-size:.85rem" onclick="resetQuiz();return false;">↺ Refaire le quiz</a></div>
+    </div>`;
+}
+function resetQuiz(){qStep=0;qScore={paris:0,cretace:0,florence:0};renderQuiz();}
+renderQuiz();
+
+/* ============ FAQ ============ */
+const FAQ=[
+  ["Le voyage temporel est-il sécurisé ?","Absolument. Chaque expédition est encadrée par des guides-historiens et une bulle temporelle de protection. Nos voyageurs reviennent toujours à l'instant exact de leur départ."],
+  ["Que dois-je emporter ?","Rien : nous fournissons des tenues d'époque authentiques et tout l'équipement nécessaire. Un guide vous briefe avant le départ."],
+  ["Puis-je modifier le passé ?","Non. Nos voyages sont en mode observation : vous vivez l'époque sans pouvoir altérer la ligne temporelle. C'est la garantie d'un retour serein."],
+  ["Quelles sont les conditions d'annulation ?","Annulation gratuite jusqu'à 72 heures (de notre temps présent) avant le départ. Au-delà, 50% du séjour est retenu."],
+  ["Y a-t-il une limite d'âge ?","Les voyageurs doivent avoir 12 ans minimum. Le Crétacé est réservé aux 18 ans et plus en raison de son niveau d'aventure."],
+  ["Comment se déroule le départ ?","Vous êtes accueilli dans notre salon temporel, équipé, briefé, puis transféré vers l'époque choisie. La transition dure quelques secondes."]
+];
+const faqList=document.getElementById('faqList');
+FAQ.forEach(f=>{
+  const it=document.createElement('div');
+  it.className='faq-item reveal';
+  it.innerHTML=`<div class="faq-q">${f[0]}<span class="plus">+</span></div><div class="faq-a"><p style="padding-top:2px">${f[1]}</p></div>`;
+  it.querySelector('.faq-q').onclick=()=>it.classList.toggle('open');
+  faqList.appendChild(it);
+});
+
+/* ============ FORM ============ */
+document.getElementById('bookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('bookForm').reset();
+  document.getElementById('formMsg').style.display='block';
+});
+
+/* ============ HEADER / NAV ============ */
+window.addEventListener('scroll',()=>{document.getElementById('header').classList.toggle('scrolled',window.scrollY>40);});
+const burger=document.getElementById('burger'),navLinks=document.getElementById('navLinks');
+burger.onclick=()=>navLinks.classList.toggle('open');
+navLinks.querySelectorAll('a').forEach(a=>a.onclick=()=>navLinks.classList.remove('open'));
+
+/* ============ REVEAL ON SCROLL ============ */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ============ CHATBOT "Chronos" ============ */
+/* Chatbot à base de règles : fonctionne sans backend, idéal pour un déploiement statique.
+   Pour brancher l'API Mistral, remplacez botReply() par un appel fetch côté serveur/proxy. */
+const SUGG=["Quelle époque choisir ?","Combien coûte Paris 1889 ?","Le Crétacé est-il dangereux ?","Que voir à Florence ?"];
+let chatStarted=false;
+function toggleChat(){const w=document.getElementById('chatWin');w.classList.toggle('open');if(w.classList.contains('open')&&!chatStarted){startChat();}}
+function openChat(){const w=document.getElementById('chatWin');w.classList.add('open');if(!chatStarted)startChat();}
+function startChat(){
+  chatStarted=true;
+  addMsg("Bonjour et bienvenue chez TimeTravel Agency ! Je suis Chronos, votre conseiller temporel. Comment puis-je vous aider à choisir votre époque ?", 'bot');
+  const s=document.getElementById('suggestions');
+  s.innerHTML=SUGG.map(q=>`<div class="sugg" onclick="ask('${q.replace(/'/g,"\\'")}')">${q}</div>`).join('');
+}
+function addMsg(t,who){
+  const b=document.getElementById('chatBody');
+  const m=document.createElement('div');m.className='msg '+who;m.innerHTML=t;
+  b.appendChild(m);b.scrollTop=b.scrollHeight;
+}
+function ask(q){document.getElementById('chatInput').value=q;sendChat();}
+function sendChat(){
+  const inp=document.getElementById('chatInput');const t=inp.value.trim();if(!t)return;
+  addMsg(t,'user');inp.value='';
+  document.getElementById('suggestions').innerHTML='';
+  setTimeout(()=>addMsg(botReply(t),'bot'),420);
+}
+function botReply(msg){
+  const m=msg.toLowerCase();
+  const has=(...k)=>k.some(x=>m.includes(x));
+  if(has('bonjour','salut','coucou','hello')) return "Bonjour ! Ravi de vous accueillir. Souhaitez-vous des conseils sur Paris 1889, le Crétacé ou Florence 1504 ?";
+  if(has('prix','coûte','coute','tarif','combien')){
+    if(has('paris','1889')) return "Le séjour <b>Paris 1889 — Belle Époque</b> est à <b>12 500 €</b> par personne (5 jours / 4 nuits). Notre voyage le plus accessible.";
+    if(has('cretace','crétacé','dinosaure','dino')) return "L'expédition <b>Crétacé -65M</b> est à <b>24 900 €</b> par personne (3 jours / 2 nuits). C'est notre voyage premium, le plus exclusif.";
+    if(has('florence','1504','renaissance')) return "Le séjour <b>Florence 1504 — Renaissance</b> est à <b>15 900 €</b> par personne (4 jours / 3 nuits).";
+    return "Voici nos tarifs : Paris 1889 — <b>12 500 €</b>, Florence 1504 — <b>15 900 €</b>, Crétacé -65M — <b>24 900 €</b> (par personne). Souhaitez-vous des détails sur l'une de ces époques ?";
+  }
+  if(has('danger','risque','sécur','secur','peur','mourir')) return "Tous nos voyages sont parfaitement sécurisés. Le Crétacé présente un niveau d'aventure plus élevé, mais l'observation des dinosaures se fait à distance protégée, sous l'escorte de nos guides. Aucun voyageur n'a jamais manqué son retour !";
+  if(has('conseil','choisir','recommand','idéal','ideal','quelle époque','quelle epoque','suggér','sugger')) return "Avec plaisir ! Dites-moi ce qui vous attire : <br>• l'<b>art et la culture</b> → Florence 1504 🎨<br>• l'<b>aventure et la nature</b> → Crétacé -65M 🦕<br>• l'<b>élégance et l'effervescence urbaine</b> → Paris 1889 🗼<br>Vous pouvez aussi faire notre quiz pour une recommandation sur mesure !";
+  if(has('paris','1889','eiffel','belle époque','belle epoque')) return "<b>Paris 1889</b> vous plonge dans la Belle Époque : Tour Eiffel flambant neuve, Exposition Universelle, cafés et cabarets. Idéal si vous aimez l'élégance et l'effervescence urbaine. 12 500 € · 5 jours.";
+  if(has('cretace','crétacé','dinosaure','dino','t-rex','trex')) return "<b>Crétacé -65M</b> : une expédition au cœur d'une jungle préhistorique, face aux dinosaures dans leur habitat. Pour les vrais aventuriers. 24 900 € · 3 jours.";
+  if(has('florence','1504','renaissance','michel','david','art')) return "<b>Florence 1504</b> : la Renaissance à son apogée. Croisez Michel-Ange achevant son David, explorez ateliers et palais des Médicis. 15 900 € · 4 jours.";
+  if(has('réserv','reserv','book','partir','date')) return "Pour réserver, rendez-vous dans la section <b>Réservation</b> du site : choisissez votre époque, vos dates et le nombre de voyageurs. Je reste là si vous avez une question avant de partir !";
+  if(has('emporter','bagage','valise','prendre')) return "Aucun bagage nécessaire ! Nous fournissons tenues d'époque et équipement. Vous serez briefé avant le départ.";
+  if(has('âge','age','enfant','mineur')) return "Nos voyages sont accessibles dès 12 ans. Le Crétacé est réservé aux 18 ans et plus en raison de son niveau d'aventure.";
+  if(has('passé','passe','modifier','changer histoire')) return "Nos voyages sont en mode observation : vous vivez l'époque sans pouvoir altérer la ligne temporelle. C'est la garantie d'un retour serein.";
+  if(has('merci','super','génial','genial','parfait')) return "Avec grand plaisir ! Belle exploration à travers le temps. ✨";
+  return "Excellente question ! Je peux vous renseigner sur nos trois destinations (Paris 1889, Crétacé -65M, Florence 1504), leurs prix, la sécurité, ou vous aider à choisir l'époque idéale. Que souhaitez-vous savoir ?";
+}
+</script>
+</body>
+</html>
